@@ -47,7 +47,11 @@ input,textarea,select{font:inherit;font-size:17px;padding:14px 16px;border:1px s
 .wrap{padding:0 20px}
 .nb-nav a:not(.btn){display:none}
 .sv{top:72px!important;padding-top:10px!important;padding-bottom:12px!important;background:var(--sbg,#fff);box-shadow:0 0 0 24px var(--sbg,#fff);transition:background-color .8s ease,box-shadow .8s ease}
-.sv>*{zoom:.56}
+.sv>*{zoom:.56;transition:zoom .35s ease}
+.sv{transition:background-color .8s ease,box-shadow .8s ease,margin-bottom .35s ease}
+body[data-sv=tag] .sv[data-sv=tag],body[data-sv=bau] .sv[data-sv=bau],body[data-sv=ki] .sv[data-sv=ki],body[data-sv=konf] .sv[data-sv=konf]{margin-bottom:var(--svd,0px)}
+body[data-sv=tag] .sv[data-sv=tag]>*,body[data-sv=bau] .sv[data-sv=bau]>*{zoom:.34}
+body[data-sv=ki] .sv[data-sv=ki]>*,body[data-sv=konf] .sv[data-sv=konf]>*{zoom:.44}
 .mix-p{display:none}
 .mix-stage{zoom:.62}
 [data-step],[data-build],[data-ki]{min-height:88vh!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;padding-bottom:6vh!important;box-sizing:border-box}
@@ -192,7 +196,7 @@ class Component extends DCLogic {
 <p style="margin: 18px 0 0; max-width: 640px; font-size: 19px; opacity: .8">Ein Beispiel: Frau Petersen, 89. Links ihr Tablet, rechts unten das Handy ihrer Familie. Scrollen Sie mit.</p>
 </div>
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; padding-bottom: 120px">
-<div class="sv" style="--sbg: {{storyBg}}; flex: 1 1 480px; min-width: 0; position: sticky; top: 90px; align-self: flex-start; padding-top: 48px; padding-bottom: 60px; z-index: 2">
+<div class="sv" data-sv="tag" style="--sbg: {{storyBg}}; flex: 1 1 480px; min-width: 0; position: sticky; top: 90px; align-self: flex-start; padding-top: 48px; padding-bottom: 60px; z-index: 2">
 <div style="position: relative">
 <div style="background: #1B2723; border-radius: 40px; padding: 16px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.5); transform: scale({{tabScale}}); transform-origin: 50% 40%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
 <div style="background: {{screenBg}}; border-radius: 26px; height: 430px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; transition: background-color .7s ease; overflow: hidden">
@@ -388,7 +392,7 @@ class Component extends DCLogic {
 <p style="margin: 18px 0 0; max-width: 660px; font-size: 19px; color: #3B4A45">Die Software ist die Basis. Alles andere sind Add-ons, die sich einzeln dazustecken lassen. Scrollen Sie und sehen Sie, wie nahbei wächst.</p>
 </div>
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; padding-bottom: 120px">
-<div class="sv" style="--sbg: {{bg}}; flex: 1 1 540px; min-width: 0; position: sticky; top: 100px; align-self: flex-start; padding-top: 40px; z-index: 2; overflow: hidden">
+<div class="sv" data-sv="bau" style="--sbg: {{bg}}; flex: 1 1 540px; min-width: 0; position: sticky; top: 100px; align-self: flex-start; padding-top: 40px; z-index: 2; overflow: hidden">
 <dc-import name="Stage" theme="{{theme}}" talk="{{talk}}" speaker="{{speaker}}" keys="{{keys}}" photos="{{photos}}" phone="{{phone}}" hint-size="100%,460px"></dc-import>
 <div style="display: flex; justify-content: center; gap: 8px; margin-top: 18px" aria-hidden="true">
 <span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d0}}"></span><span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d1}}"></span><span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d2}}"></span><span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d3}}"></span><span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d4}}"></span><span style="width: 10px; height: 10px; border-radius: 99px; background: #14231F; opacity: {{d5}}"></span>
@@ -472,7 +476,7 @@ class Component extends DCLogic {
 <p style="margin: 20px 0 0; max-width: 700px; font-size: 20px; color: #CFC6EC">Lange Nachmittage, stille Abende, niemand zum Erzählen: nahbei hört zu, fragt nach und erzählt zurück. Mit einer warmen, ruhigen Stimme – die nie vorgibt, ein Mensch zu sein.</p>
 </div>
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; padding-bottom: 80px">
-<div class="sv" style="--sbg: {{bg}}; flex: 1 1 500px; min-width: 0; position: sticky; top: 96px; align-self: flex-start; padding-top: 48px; z-index: 2">
+<div class="sv" data-sv="ki" style="--sbg: {{bg}}; flex: 1 1 500px; min-width: 0; position: sticky; top: 96px; align-self: flex-start; padding-top: 48px; z-index: 2">
 <div style="background: #120D24; border-radius: 36px; padding: 26px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.6); min-height: 400px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 14px">
 <span class="pulse" style="width: 46px; height: 46px; border-radius: 99px; background: radial-gradient(circle at 35% 35%, #B9A6F5, #6D4FC2 70%); box-shadow: 0 0 0 10px rgba(109,79,194,.18), 0 0 40px rgba(155,125,240,.45)"></span>
@@ -592,7 +596,7 @@ class Component extends DCLogic {
 
 <div style="display: flex; flex-wrap: wrap; gap: 64px; margin-top: 24px">
 
-<div class="sv" style="--sbg: {{sectionBg}}; flex: 1 1 460px; min-width: 0; position: sticky; top: 90px; align-self: flex-start; padding-top: 40px; z-index: 2">
+<div class="sv" data-sv="konf" style="--sbg: {{sectionBg}}; flex: 1 1 460px; min-width: 0; position: sticky; top: 90px; align-self: flex-start; padding-top: 40px; z-index: 2">
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 99px; background: #0F6E5C"></span>Vorschau, live</span>
 <span style="font-size: 15px; font-weight: 600; color: #5B6B66">{{topic}}</span>
@@ -1414,5 +1418,7 @@ class Component extends DCLogic {
 })();
 </script>
 <script>DCBoot();</script>
+<script>(function(){var full={};function chk(){var b=document.body;if(innerWidth>760){if(b.dataset.sv)b.dataset.sv='';return}var cur='',h=0;document.querySelectorAll('.sv').forEach(function(e){var k=e.dataset.sv,r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();if(b.dataset.sv!==k)full[k]=r.height;var fh=full[k]||r.height;if(r.top<=74&&p.bottom>r.top+fh+200){cur=k;h=fh}});if(b.dataset.sv!==cur){b.style.setProperty('--svd',(cur?Math.round((h-22)*(1-(cur==="ki"||cur==="konf"?.44:.34)/.56)):0)+'px');b.dataset.sv=cur}}addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);setTimeout(chk,800)})();
+</script>
 </body>
 </html>
